@@ -1,29 +1,29 @@
-import { createRenderer, getRequestDependencies, getPreloadLinks, getPrefetchLinks } from 'file:///Users/marquisabah/Documents/icCare/node_modules/vue-bundle-renderer/dist/runtime.mjs';
-import { getResponseStatusText, getResponseStatus, getQuery, createError, appendResponseHeader } from 'file:///Users/marquisabah/Documents/icCare/node_modules/h3/dist/index.mjs';
-import { joinRelativeURL, joinURL, withoutTrailingSlash } from 'file:///Users/marquisabah/Documents/icCare/node_modules/ufo/dist/index.mjs';
-import { createHead as createHead$1, propsToString, renderSSRHead } from 'file:///Users/marquisabah/Documents/icCare/node_modules/unhead/dist/server.mjs';
-import { toValue, isRef } from 'file:///Users/marquisabah/Documents/icCare/node_modules/vue/index.mjs';
+import { createRenderer, getRequestDependencies, getPreloadLinks, getPrefetchLinks } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/vue-bundle-renderer/dist/runtime.mjs';
+import { getResponseStatusText, getResponseStatus, getQuery, createError, appendResponseHeader } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/h3/dist/index.mjs';
+import { joinRelativeURL, joinURL, withoutTrailingSlash } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/ufo/dist/index.mjs';
+import { createHead as createHead$1, propsToString, renderSSRHead } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unhead/dist/server.mjs';
+import { toValue, isRef } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/vue/index.mjs';
 import { u as useRuntimeConfig, a as useStorage, d as defineRenderHandler, g as getRouteRules, b as useNitroApp } from '../nitro/nitro.mjs';
-import { stringify, uneval } from 'file:///Users/marquisabah/Documents/icCare/node_modules/devalue/index.js';
-import { DeprecationsPlugin, PromisesPlugin, TemplateParamsPlugin, AliasSortingPlugin } from 'file:///Users/marquisabah/Documents/icCare/node_modules/unhead/dist/plugins.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/destr/dist/index.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/hookable/dist/index.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/ofetch/dist/node.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/node-mock-http/dist/index.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/unstorage/dist/index.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/unstorage/drivers/fs.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/unstorage/drivers/fs-lite.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/unstorage/drivers/lru-cache.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/ohash/dist/index.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/klona/dist/index.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/defu/dist/defu.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/scule/dist/index.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/unctx/dist/index.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/radix3/dist/index.mjs';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/consola/dist/index.mjs';
+import { stringify, uneval } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/devalue/index.js';
+import { DeprecationsPlugin, PromisesPlugin, TemplateParamsPlugin, AliasSortingPlugin } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unhead/dist/plugins.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/destr/dist/index.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/hookable/dist/index.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/ofetch/dist/node.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/node-mock-http/dist/index.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unstorage/dist/index.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unstorage/drivers/fs.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unstorage/drivers/fs-lite.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unstorage/drivers/lru-cache.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/ohash/dist/index.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/klona/dist/index.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/defu/dist/defu.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/scule/dist/index.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unctx/dist/index.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/radix3/dist/index.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/consola/dist/index.mjs';
 import 'node:fs';
 import 'node:url';
-import 'file:///Users/marquisabah/Documents/icCare/node_modules/pathe/dist/index.mjs';
+import 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/pathe/dist/index.mjs';
 
 const VueResolver = (_, value) => {
   return isRef(value) ? toValue(value) : value;
@@ -50,7 +50,7 @@ function createHead(options = {}) {
   return head;
 }
 
-const appHead = {"meta":[{"charset":"utf-8"},{"name":"viewport","content":"width=device-width, initial-scale=1"},{"name":"format-detection","content":"telephone=no"},{"name":"description","content":"iCCare Biobank provides secure access for research and biobank collaboration, ensuring HIPAA & GDPR compliance, and real-time tracking for over 500 institutions."},{"name":"keywords","content":"biobank, clinical research, HIPAA compliance, GDPR certified, real-time tracking, bio specimen, healthcare collaboration, iCCare Biobank"},{"name":"author","content":"iCCare Biobank"},{"property":"og:title","content":"iCCare Biobank — Integrated Clinical & BioSpecimen Repository"},{"property":"og:description","content":"Discover iCCare Biobank’s secure platform for clinical and bio-specimen research collaboration with HIPAA & GDPR compliance and real-time sample tracking."},{"property":"og:type","content":"website"},{"property":"og:url","content":"https://iccarebiobank.com"},{"property":"og:image","content":"https://iccarebiobank.com/icon.jpg"},{"name":"twitter:card","content":"summary_large_image"},{"property":"twitter:url","content":"https://iccarebiobank.com"},{"name":"twitter:title","content":"iCCare Biobank — Secure Biobank & Research Platform"},{"name":"twitter:description","content":"Collaborate on secure biobank and clinical research with iCCare Biobank. HIPAA & GDPR certified, offering real-time tracking for samples and transfers."},{"name":"twitter:image","content":"https://iccarebiobank.com/icon.jpg"}],"link":[{"rel":"icon","type":"image/x-icon","href":"/favicon.ico"},{"rel":"canonical","href":"https://iccarebiobank.com"},{"rel":"shortcut icon","href":"/favicon.ico","type":"image/x-icon"},{"rel":"apple-touch-icon","sizes":"180x180","href":"/apple-touch-icon.png"},{"rel":"icon","type":"image/png","sizes":"96x96","href":"/favicon-96x96.png"},{"rel":"icon","type":"image/svg+xml","href":"/favicon.svg"},{"rel":"manifest","href":"/site.webmanifest"}],"style":[],"script":[{"src":"https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js","type":"text/javascript"}],"noscript":[],"title":"iCCare Biobank | Integrated Clinical & BioSpecimen Repository Platform","htmlAttrs":{"lang":"en"}};
+const appHead = {"meta":[{"charset":"utf-8"},{"name":"viewport","content":"width=device-width, initial-scale=1"},{"name":"format-detection","content":"telephone=no"},{"name":"description","content":"LifeFlow is a secure biometric blood bank system using fingerprint authentication to prevent identity fraud and ensure safe blood donation. Track donations, manage eligibility, and save lives."},{"name":"keywords","content":"blood bank, blood donation, biometric authentication, fingerprint system, donor management, healthcare technology, blood donor tracking, medical biometrics, donation eligibility, LifeFlow"},{"name":"author","content":"LifeFlow"},{"name":"robots","content":"index, follow"},{"property":"og:title","content":"LifeFlow — Biometric Blood Bank System"},{"property":"og:description","content":"Secure blood donation platform using biometric fingerprint authentication. Track your donations, check eligibility, and help save lives with LifeFlow's advanced donor management system."},{"property":"og:type","content":"website"},{"property":"og:url","content":"https://lifeflow.com"},{"property":"og:image","content":"https://lifeflow.com/og-image.jpg"},{"property":"og:site_name","content":"LifeFlow"},{"property":"og:locale","content":"en_US"},{"name":"twitter:card","content":"summary_large_image"},{"property":"twitter:url","content":"https://lifeflow.com"},{"name":"twitter:title","content":"LifeFlow — Biometric Blood Bank System"},{"name":"twitter:description","content":"Secure blood donation with biometric authentication. Track donations, manage eligibility, and save lives with LifeFlow's advanced fingerprint-based donor system."},{"name":"twitter:image","content":"https://lifeflow.com/og-image.jpg"},{"name":"theme-color","content":"#dc2626"},{"name":"application-name","content":"LifeFlow"}],"link":[{"rel":"icon","type":"image/x-icon","href":"/favicon.ico"},{"rel":"canonical","href":"https://lifeflow.com"},{"rel":"shortcut icon","href":"/favicon.ico","type":"image/x-icon"},{"rel":"apple-touch-icon","sizes":"180x180","href":"/apple-touch-icon.png"},{"rel":"icon","type":"image/png","sizes":"96x96","href":"/favicon-96x96.png"},{"rel":"icon","type":"image/svg+xml","href":"/favicon.svg"},{"rel":"manifest","href":"/site.webmanifest"}],"style":[],"script":[{"src":"https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js","type":"text/javascript"}],"noscript":[],"title":"LifeFlow - Biometric Blood Bank System","htmlAttrs":{"lang":"en"}};
 
 const appRootTag = "div";
 

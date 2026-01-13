@@ -13,34 +13,6 @@ type HydrationStrategies = {
 type LazyComponent<T> = (T & DefineComponent<HydrationStrategies, {}, {}, {}, {}, {}, {}, { hydrated: () => void }>)
 interface _GlobalComponents {
       'AlertsModal': typeof import("../components/AlertsModal.vue")['default']
-    'AppFooter': typeof import("../components/AppFooter.vue")['default']
-    'AppHeader': typeof import("../components/AppHeader.vue")['default']
-    'Appointment': typeof import("../components/Appointment.vue")['default']
-    'AppointmentCard': typeof import("../components/AppointmentCard.vue")['default']
-    'BiospecimenBatchImportModal': typeof import("../components/Biospecimen/BatchImportModal.vue")['default']
-    'BiospecimenConfirmActionModal': typeof import("../components/Biospecimen/ConfirmActionModal.vue")['default']
-    'BiospecimenDetailsModal': typeof import("../components/Biospecimen/DetailsModal.vue")['default']
-    'BiospecimenNewSpecimenModal': typeof import("../components/Biospecimen/NewSpecimenModal.vue")['default']
-    'BiospecimenTransferModal': typeof import("../components/Biospecimen/TransferModal.vue")['default']
-    'BoxPositionSelector': typeof import("../components/BoxPositionSelector.vue")['default']
-    'ConsultationTypeCard': typeof import("../components/ConsultationTypeCard.vue")['default']
-    'DatePickerInput': typeof import("../components/DatePickerInput.vue")['default']
-    'DateRangePicker': typeof import("../components/DateRangePicker.vue")['default']
-    'DetailModal': typeof import("../components/DetailModal.vue")['default']
-    'EmptyState': typeof import("../components/EmptyState.vue")['default']
-    'GlobalSearch': typeof import("../components/GlobalSearch.vue")['default']
-    'LoadingSpinner': typeof import("../components/LoadingSpinner.vue")['default']
-    'MultiSelect': typeof import("../components/MultiSelect.vue")['default']
-    'NotificationDetail': typeof import("../components/NotificationDetail.vue")['default']
-    'NotificationList': typeof import("../components/NotificationList.vue")['default']
-    'OverviewStats': typeof import("../components/OverviewStats.vue")['default']
-    'Pagination': typeof import("../components/Pagination.vue")['default']
-    'PersonalInfoTab': typeof import("../components/PersonalInfoTab.vue")['default']
-    'ScheduleReportModal': typeof import("../components/ScheduleReportModal.vue")['default']
-    'SecurityTab': typeof import("../components/SecurityTab.vue")['default']
-    'SettingsTab': typeof import("../components/SettingsTab.vue")['default']
-    'TimeSlotPicker': typeof import("../components/TimeSlotPicker.vue")['default']
-    'UserStat': typeof import("../components/UserStat.vue")['default']
     'CoreAlertModal': typeof import("../components/core/AlertModal.vue")['default']
     'CoreCustomCalendar': typeof import("../components/core/CustomCalendar.vue")['default']
     'CoreDateInput': typeof import("../components/core/DateInput.vue")['default']
@@ -81,34 +53,6 @@ interface _GlobalComponents {
     'NuxtIsland': typeof import("../node_modules/nuxt/dist/app/components/nuxt-island")['default']
     'NuxtRouteAnnouncer': IslandComponent<typeof import("../node_modules/nuxt/dist/app/components/server-placeholder")['default']>
       'LazyAlertsModal': LazyComponent<typeof import("../components/AlertsModal.vue")['default']>
-    'LazyAppFooter': LazyComponent<typeof import("../components/AppFooter.vue")['default']>
-    'LazyAppHeader': LazyComponent<typeof import("../components/AppHeader.vue")['default']>
-    'LazyAppointment': LazyComponent<typeof import("../components/Appointment.vue")['default']>
-    'LazyAppointmentCard': LazyComponent<typeof import("../components/AppointmentCard.vue")['default']>
-    'LazyBiospecimenBatchImportModal': LazyComponent<typeof import("../components/Biospecimen/BatchImportModal.vue")['default']>
-    'LazyBiospecimenConfirmActionModal': LazyComponent<typeof import("../components/Biospecimen/ConfirmActionModal.vue")['default']>
-    'LazyBiospecimenDetailsModal': LazyComponent<typeof import("../components/Biospecimen/DetailsModal.vue")['default']>
-    'LazyBiospecimenNewSpecimenModal': LazyComponent<typeof import("../components/Biospecimen/NewSpecimenModal.vue")['default']>
-    'LazyBiospecimenTransferModal': LazyComponent<typeof import("../components/Biospecimen/TransferModal.vue")['default']>
-    'LazyBoxPositionSelector': LazyComponent<typeof import("../components/BoxPositionSelector.vue")['default']>
-    'LazyConsultationTypeCard': LazyComponent<typeof import("../components/ConsultationTypeCard.vue")['default']>
-    'LazyDatePickerInput': LazyComponent<typeof import("../components/DatePickerInput.vue")['default']>
-    'LazyDateRangePicker': LazyComponent<typeof import("../components/DateRangePicker.vue")['default']>
-    'LazyDetailModal': LazyComponent<typeof import("../components/DetailModal.vue")['default']>
-    'LazyEmptyState': LazyComponent<typeof import("../components/EmptyState.vue")['default']>
-    'LazyGlobalSearch': LazyComponent<typeof import("../components/GlobalSearch.vue")['default']>
-    'LazyLoadingSpinner': LazyComponent<typeof import("../components/LoadingSpinner.vue")['default']>
-    'LazyMultiSelect': LazyComponent<typeof import("../components/MultiSelect.vue")['default']>
-    'LazyNotificationDetail': LazyComponent<typeof import("../components/NotificationDetail.vue")['default']>
-    'LazyNotificationList': LazyComponent<typeof import("../components/NotificationList.vue")['default']>
-    'LazyOverviewStats': LazyComponent<typeof import("../components/OverviewStats.vue")['default']>
-    'LazyPagination': LazyComponent<typeof import("../components/Pagination.vue")['default']>
-    'LazyPersonalInfoTab': LazyComponent<typeof import("../components/PersonalInfoTab.vue")['default']>
-    'LazyScheduleReportModal': LazyComponent<typeof import("../components/ScheduleReportModal.vue")['default']>
-    'LazySecurityTab': LazyComponent<typeof import("../components/SecurityTab.vue")['default']>
-    'LazySettingsTab': LazyComponent<typeof import("../components/SettingsTab.vue")['default']>
-    'LazyTimeSlotPicker': LazyComponent<typeof import("../components/TimeSlotPicker.vue")['default']>
-    'LazyUserStat': LazyComponent<typeof import("../components/UserStat.vue")['default']>
     'LazyCoreAlertModal': LazyComponent<typeof import("../components/core/AlertModal.vue")['default']>
     'LazyCoreCustomCalendar': LazyComponent<typeof import("../components/core/CustomCalendar.vue")['default']>
     'LazyCoreDateInput': LazyComponent<typeof import("../components/core/DateInput.vue")['default']>
@@ -155,34 +99,6 @@ declare module 'vue' {
 }
 
 export const AlertsModal: typeof import("../components/AlertsModal.vue")['default']
-export const AppFooter: typeof import("../components/AppFooter.vue")['default']
-export const AppHeader: typeof import("../components/AppHeader.vue")['default']
-export const Appointment: typeof import("../components/Appointment.vue")['default']
-export const AppointmentCard: typeof import("../components/AppointmentCard.vue")['default']
-export const BiospecimenBatchImportModal: typeof import("../components/Biospecimen/BatchImportModal.vue")['default']
-export const BiospecimenConfirmActionModal: typeof import("../components/Biospecimen/ConfirmActionModal.vue")['default']
-export const BiospecimenDetailsModal: typeof import("../components/Biospecimen/DetailsModal.vue")['default']
-export const BiospecimenNewSpecimenModal: typeof import("../components/Biospecimen/NewSpecimenModal.vue")['default']
-export const BiospecimenTransferModal: typeof import("../components/Biospecimen/TransferModal.vue")['default']
-export const BoxPositionSelector: typeof import("../components/BoxPositionSelector.vue")['default']
-export const ConsultationTypeCard: typeof import("../components/ConsultationTypeCard.vue")['default']
-export const DatePickerInput: typeof import("../components/DatePickerInput.vue")['default']
-export const DateRangePicker: typeof import("../components/DateRangePicker.vue")['default']
-export const DetailModal: typeof import("../components/DetailModal.vue")['default']
-export const EmptyState: typeof import("../components/EmptyState.vue")['default']
-export const GlobalSearch: typeof import("../components/GlobalSearch.vue")['default']
-export const LoadingSpinner: typeof import("../components/LoadingSpinner.vue")['default']
-export const MultiSelect: typeof import("../components/MultiSelect.vue")['default']
-export const NotificationDetail: typeof import("../components/NotificationDetail.vue")['default']
-export const NotificationList: typeof import("../components/NotificationList.vue")['default']
-export const OverviewStats: typeof import("../components/OverviewStats.vue")['default']
-export const Pagination: typeof import("../components/Pagination.vue")['default']
-export const PersonalInfoTab: typeof import("../components/PersonalInfoTab.vue")['default']
-export const ScheduleReportModal: typeof import("../components/ScheduleReportModal.vue")['default']
-export const SecurityTab: typeof import("../components/SecurityTab.vue")['default']
-export const SettingsTab: typeof import("../components/SettingsTab.vue")['default']
-export const TimeSlotPicker: typeof import("../components/TimeSlotPicker.vue")['default']
-export const UserStat: typeof import("../components/UserStat.vue")['default']
 export const CoreAlertModal: typeof import("../components/core/AlertModal.vue")['default']
 export const CoreCustomCalendar: typeof import("../components/core/CustomCalendar.vue")['default']
 export const CoreDateInput: typeof import("../components/core/DateInput.vue")['default']
@@ -223,34 +139,6 @@ export const Body: typeof import("../node_modules/nuxt/dist/head/runtime/compone
 export const NuxtIsland: typeof import("../node_modules/nuxt/dist/app/components/nuxt-island")['default']
 export const NuxtRouteAnnouncer: IslandComponent<typeof import("../node_modules/nuxt/dist/app/components/server-placeholder")['default']>
 export const LazyAlertsModal: LazyComponent<typeof import("../components/AlertsModal.vue")['default']>
-export const LazyAppFooter: LazyComponent<typeof import("../components/AppFooter.vue")['default']>
-export const LazyAppHeader: LazyComponent<typeof import("../components/AppHeader.vue")['default']>
-export const LazyAppointment: LazyComponent<typeof import("../components/Appointment.vue")['default']>
-export const LazyAppointmentCard: LazyComponent<typeof import("../components/AppointmentCard.vue")['default']>
-export const LazyBiospecimenBatchImportModal: LazyComponent<typeof import("../components/Biospecimen/BatchImportModal.vue")['default']>
-export const LazyBiospecimenConfirmActionModal: LazyComponent<typeof import("../components/Biospecimen/ConfirmActionModal.vue")['default']>
-export const LazyBiospecimenDetailsModal: LazyComponent<typeof import("../components/Biospecimen/DetailsModal.vue")['default']>
-export const LazyBiospecimenNewSpecimenModal: LazyComponent<typeof import("../components/Biospecimen/NewSpecimenModal.vue")['default']>
-export const LazyBiospecimenTransferModal: LazyComponent<typeof import("../components/Biospecimen/TransferModal.vue")['default']>
-export const LazyBoxPositionSelector: LazyComponent<typeof import("../components/BoxPositionSelector.vue")['default']>
-export const LazyConsultationTypeCard: LazyComponent<typeof import("../components/ConsultationTypeCard.vue")['default']>
-export const LazyDatePickerInput: LazyComponent<typeof import("../components/DatePickerInput.vue")['default']>
-export const LazyDateRangePicker: LazyComponent<typeof import("../components/DateRangePicker.vue")['default']>
-export const LazyDetailModal: LazyComponent<typeof import("../components/DetailModal.vue")['default']>
-export const LazyEmptyState: LazyComponent<typeof import("../components/EmptyState.vue")['default']>
-export const LazyGlobalSearch: LazyComponent<typeof import("../components/GlobalSearch.vue")['default']>
-export const LazyLoadingSpinner: LazyComponent<typeof import("../components/LoadingSpinner.vue")['default']>
-export const LazyMultiSelect: LazyComponent<typeof import("../components/MultiSelect.vue")['default']>
-export const LazyNotificationDetail: LazyComponent<typeof import("../components/NotificationDetail.vue")['default']>
-export const LazyNotificationList: LazyComponent<typeof import("../components/NotificationList.vue")['default']>
-export const LazyOverviewStats: LazyComponent<typeof import("../components/OverviewStats.vue")['default']>
-export const LazyPagination: LazyComponent<typeof import("../components/Pagination.vue")['default']>
-export const LazyPersonalInfoTab: LazyComponent<typeof import("../components/PersonalInfoTab.vue")['default']>
-export const LazyScheduleReportModal: LazyComponent<typeof import("../components/ScheduleReportModal.vue")['default']>
-export const LazySecurityTab: LazyComponent<typeof import("../components/SecurityTab.vue")['default']>
-export const LazySettingsTab: LazyComponent<typeof import("../components/SettingsTab.vue")['default']>
-export const LazyTimeSlotPicker: LazyComponent<typeof import("../components/TimeSlotPicker.vue")['default']>
-export const LazyUserStat: LazyComponent<typeof import("../components/UserStat.vue")['default']>
 export const LazyCoreAlertModal: LazyComponent<typeof import("../components/core/AlertModal.vue")['default']>
 export const LazyCoreCustomCalendar: LazyComponent<typeof import("../components/core/CustomCalendar.vue")['default']>
 export const LazyCoreDateInput: LazyComponent<typeof import("../components/core/DateInput.vue")['default']>

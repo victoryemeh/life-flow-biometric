@@ -1,63 +1,63 @@
-export interface User {
-  _id: string
-  name: string
+export interface BloodDonor {
+  id: string
+  firstName: string
+  lastName: string
   email: string
   phone: string
-  role: 'user' | 'admin'
-  authProvider: 'email' | 'google'
-  emailVerified: boolean
-  profilePicture?: string
-  bio?: string
-  createdAt: string
+  dateOfBirth: string
+  bloodType: string
+  gender: string
+  address: string
+  credentialId: string // Biometric credential ID
+  publicKey: string // Public key for verification
+  registrationDate: string
+  lastDonationDate: string | null
+  donationHistory: DonationRecord[]
+  medicalNotes?: string
 }
 
-export interface Appointment {
-  _id: string
-  userId: string
-  consultationType: 'physical' | 'virtual'
-  consultationMode: 'voice' | 'video'
-  date: string
-  timeSlot: string
-  location?: string
-  googleMeetLink?: string
-  price: number
-  paymentStatus: 'pending' | 'successful' | 'failed'
-  status: 'booked' | 'completed' | 'canceled'
-  transactionId?: string
-  cancellationReason?: string
+export interface DonationRecord {
+  id: string
+  donationDate: string
+  bloodType: string
+  quantity: string // in ml
+  location: string
+  staffId: string
   notes?: string
-  createdAt: string
-  updatedAt: string
 }
 
-export interface Transaction {
-  _id: string
-  userId: string
-  appointmentId: string
-  amount: number
-  paymentMethod: 'Paystack' | 'Mono'
-  transactionRef: string
-  paymentStatus: 'pending' | 'successful' | 'failed'
-  createdAt: string
+export interface StoredDonor extends BloodDonor {
+  // No password needed for donors - biometric only
 }
 
-export interface Availability {
-  _id: string
-  dayOfWeek: number
-  timeSlots: Array<{ startTime: string; endTime: string }>
-  consultationType: 'physical' | 'virtual'
-  isAvailable: boolean
+export interface AuthState {
+  donor: BloodDonor | null
+  isAuthenticated: boolean
+  staffUser: StaffUser | null
+  isStaff: boolean
 }
 
-export interface Settings {
-  _id: string
-  physicalConsultationFee: number
-  virtualConsultationFee: number
-  clinicLocation: string
-  clinicLatitude: number
-  clinicLongitude: number
-  contactEmail: string
-  contactPhone: string
-  businessHours?: any
-  bankDetails?: any
+export interface StaffUser {
+  id: string
+  name: string
+  email: string
+  role: 'nurse' | 'doctor' | 'admin'
+  password: string
+}
+
+export interface DonationEligibility {
+  eligible: boolean
+  reason?: string
+  daysSinceLastDonation?: number
+  nextEligibleDate?: string
+}
+
+export interface BiometricCredential {
+  id: string
+  rawId: ArrayBuffer
+  response: {
+    clientDataJSON: ArrayBuffer
+    attestationObject: ArrayBuffer
+  }
+  type: string
 }

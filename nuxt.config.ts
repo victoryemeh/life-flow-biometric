@@ -22,7 +22,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: "iCCare Biobank | Integrated Clinical & BioSpecimen Repository Platform",
+      title: 'LifeFlow - Biometric Blood Bank System',
       htmlAttrs: { lang: "en" },
       meta: [
         { charset: "utf-8" },
@@ -33,41 +33,47 @@ export default defineNuxtConfig({
         {
           name: "description",
           content:
-            "iCCare Biobank provides secure access for research and biobank collaboration, ensuring HIPAA & GDPR compliance, and real-time tracking for over 500 institutions.",
+            "LifeFlow is a secure biometric blood bank system using fingerprint authentication to prevent identity fraud and ensure safe blood donation. Track donations, manage eligibility, and save lives.",
         },
         {
           name: "keywords",
           content:
-            "biobank, clinical research, HIPAA compliance, GDPR certified, real-time tracking, bio specimen, healthcare collaboration, iCCare Biobank",
+            "blood bank, blood donation, biometric authentication, fingerprint system, donor management, healthcare technology, blood donor tracking, medical biometrics, donation eligibility, LifeFlow",
         },
-        { name: "author", content: "iCCare Biobank" },
+        { name: "author", content: "LifeFlow" },
+        { name: "robots", content: "index, follow" },
 
         // ✅ Open Graph (for social previews)
-        { property: "og:title", content: "iCCare Biobank — Integrated Clinical & BioSpecimen Repository" },
+        { property: "og:title", content: "LifeFlow — Biometric Blood Bank System" },
         {
           property: "og:description",
           content:
-            "Discover iCCare Biobank’s secure platform for clinical and bio-specimen research collaboration with HIPAA & GDPR compliance and real-time sample tracking.",
+            "Secure blood donation platform using biometric fingerprint authentication. Track your donations, check eligibility, and help save lives with LifeFlow's advanced donor management system.",
         },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: "https://iccarebiobank.com" },
-        { property: "og:image", content: "https://iccarebiobank.com/icon.jpg" },
+        { property: "og:url", content: "https://lifeflow.com" }, // Replace with your actual domain
+        { property: "og:image", content: "https://lifeflow.com/og-image.jpg" }, // Replace with your actual image
+        { property: "og:site_name", content: "LifeFlow" },
+        { property: "og:locale", content: "en_US" },
 
         // ✅ Twitter meta
         { name: "twitter:card", content: "summary_large_image" },
-        { property: "twitter:url", content: "https://iccarebiobank.com" },
-        { name: "twitter:title", content: "iCCare Biobank — Secure Biobank & Research Platform" },
+        { property: "twitter:url", content: "https://lifeflow.com" }, // Replace with your actual domain
+        { name: "twitter:title", content: "LifeFlow — Biometric Blood Bank System" },
         {
           name: "twitter:description",
           content:
-            "Collaborate on secure biobank and clinical research with iCCare Biobank. HIPAA & GDPR certified, offering real-time tracking for samples and transfers.",
+            "Secure blood donation with biometric authentication. Track donations, manage eligibility, and save lives with LifeFlow's advanced fingerprint-based donor system.",
         },
-        { name: "twitter:image", content: "https://iccarebiobank.com/icon.jpg" },
+        { name: "twitter:image", content: "https://lifeflow.com/og-image.jpg" }, // Replace with your actual image
+
+        // ✅ Additional SEO tags
+        { name: "theme-color", content: "#dc2626" }, // Red-600 from your color scheme
+        { name: "application-name", content: "LifeFlow" },
       ],
       link: [
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
-        { rel: "canonical", href: "https://iccarebiobank.com" },
-        { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+        { rel: "canonical", href: "https://lifeflow.com" }, // Replace with your actual domain
         { rel: "shortcut icon", href: "/favicon.ico", type: "image/x-icon" },
         { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
         { rel: "icon", type: "image/png", sizes: "96x96", href: "/favicon-96x96.png" },
@@ -105,5 +111,12 @@ export default defineNuxtConfig({
     preload: true,
   },
 
-  compatibilityDate: "2025-12-17"
+  // ✅ Robots configuration
+  robots: {
+    UserAgent: '*',
+    Allow: '/',
+    Sitemap: 'https://lifeflow.com/sitemap.xml' // Replace with your actual domain
+  },
+
+  compatibilityDate: "2026-01-13"
 });

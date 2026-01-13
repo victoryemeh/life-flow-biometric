@@ -1,26 +1,26 @@
-import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { defineEventHandler, handleCacheHeaders, splitCookiesString, createEvent, fetchWithEvent, isEvent, eventHandler, setHeaders, sendRedirect, proxyRequest, getRequestHeader, setResponseHeaders, setResponseStatus, send, getRequestHeaders, setResponseHeader, getRequestURL, getResponseHeader, appendResponseHeader, removeResponseHeader, createError, getRequestHost, getRequestProtocol, getQuery as getQuery$1, setHeader, createApp, createRouter as createRouter$1, toNodeListener, lazyEventHandler, getResponseStatus } from 'file:///Users/marquisabah/Documents/icCare/node_modules/h3/dist/index.mjs';
-import destr from 'file:///Users/marquisabah/Documents/icCare/node_modules/destr/dist/index.mjs';
-import { createHooks } from 'file:///Users/marquisabah/Documents/icCare/node_modules/hookable/dist/index.mjs';
-import { createFetch, Headers as Headers$1 } from 'file:///Users/marquisabah/Documents/icCare/node_modules/ofetch/dist/node.mjs';
-import { fetchNodeRequestHandler, callNodeRequestHandler } from 'file:///Users/marquisabah/Documents/icCare/node_modules/node-mock-http/dist/index.mjs';
-import { parseURL, withoutBase, joinURL, getQuery, withQuery, hasProtocol, withHttps, withoutTrailingSlash, decodePath, withLeadingSlash, withoutProtocol, withTrailingSlash, withBase } from 'file:///Users/marquisabah/Documents/icCare/node_modules/ufo/dist/index.mjs';
-import { createStorage, defineDriver, prefixStorage } from 'file:///Users/marquisabah/Documents/icCare/node_modules/unstorage/dist/index.mjs';
-import unstorage_47drivers_47fs from 'file:///Users/marquisabah/Documents/icCare/node_modules/unstorage/drivers/fs.mjs';
-import fsDriver from 'file:///Users/marquisabah/Documents/icCare/node_modules/unstorage/drivers/fs-lite.mjs';
-import lruCache from 'file:///Users/marquisabah/Documents/icCare/node_modules/unstorage/drivers/lru-cache.mjs';
-import { digest } from 'file:///Users/marquisabah/Documents/icCare/node_modules/ohash/dist/index.mjs';
-import { klona } from 'file:///Users/marquisabah/Documents/icCare/node_modules/klona/dist/index.mjs';
-import defu, { defuFn, defu as defu$1, createDefu } from 'file:///Users/marquisabah/Documents/icCare/node_modules/defu/dist/defu.mjs';
-import { snakeCase } from 'file:///Users/marquisabah/Documents/icCare/node_modules/scule/dist/index.mjs';
-import { getContext } from 'file:///Users/marquisabah/Documents/icCare/node_modules/unctx/dist/index.mjs';
-import { toRouteMatcher, createRouter } from 'file:///Users/marquisabah/Documents/icCare/node_modules/radix3/dist/index.mjs';
-import { toValue } from 'file:///Users/marquisabah/Documents/icCare/node_modules/vue/index.mjs';
-import { createConsola } from 'file:///Users/marquisabah/Documents/icCare/node_modules/consola/dist/index.mjs';
+import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { defineEventHandler, handleCacheHeaders, splitCookiesString, createEvent, fetchWithEvent, isEvent, eventHandler, setHeaders, sendRedirect, proxyRequest, getRequestHeader, setResponseHeaders, setResponseStatus, send, getRequestHeaders, setResponseHeader, getRequestURL, getResponseHeader, appendResponseHeader, removeResponseHeader, createError, getRequestHost, getRequestProtocol, getQuery as getQuery$1, setHeader, createApp, createRouter as createRouter$1, toNodeListener, lazyEventHandler, getResponseStatus } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/h3/dist/index.mjs';
+import destr from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/destr/dist/index.mjs';
+import { createHooks } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/hookable/dist/index.mjs';
+import { createFetch, Headers as Headers$1 } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/ofetch/dist/node.mjs';
+import { fetchNodeRequestHandler, callNodeRequestHandler } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/node-mock-http/dist/index.mjs';
+import { parseURL, withoutBase, joinURL, getQuery, withQuery, hasProtocol, withHttps, withoutTrailingSlash, decodePath, withLeadingSlash, withoutProtocol, withTrailingSlash, withBase } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/ufo/dist/index.mjs';
+import { createStorage, defineDriver, prefixStorage } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unstorage/dist/index.mjs';
+import unstorage_47drivers_47fs from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unstorage/drivers/fs.mjs';
+import fsDriver from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unstorage/drivers/fs-lite.mjs';
+import lruCache from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unstorage/drivers/lru-cache.mjs';
+import { digest } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/ohash/dist/index.mjs';
+import { klona } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/klona/dist/index.mjs';
+import defu, { defuFn, defu as defu$1, createDefu } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/defu/dist/defu.mjs';
+import { snakeCase } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/scule/dist/index.mjs';
+import { getContext } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/unctx/dist/index.mjs';
+import { toRouteMatcher, createRouter } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/radix3/dist/index.mjs';
+import { toValue } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/vue/index.mjs';
+import { createConsola } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/consola/dist/index.mjs';
 import { promises } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'file:///Users/marquisabah/Documents/icCare/node_modules/pathe/dist/index.mjs';
+import { dirname, resolve } from 'file:///Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/pathe/dist/index.mjs';
 
-const serverAssets = [{"baseName":"server","dir":"/Users/marquisabah/Documents/icCare/server/assets"}];
+const serverAssets = [{"baseName":"server","dir":"/Users/marquisabah/Documents/fingerprint-authentication-app/server/assets"}];
 
 const assets$1 = createStorage();
 
@@ -39,7 +39,7 @@ const normalizeFsKey = item => decodeURIComponent(item.replaceAll(':', '_'));
 /**
  * @param {{ base: string }} opts
  */
-const _47Users_47marquisabah_47Documents_47icCare_47node_modules_47nuxt_47dist_47core_47runtime_47nitro_47utils_47cache_45driver_46js = defineDriver((opts) => {
+const _47Users_47marquisabah_47Documents_47fingerprint_45authentication_45app_47node_modules_47nuxt_47dist_47core_47runtime_47nitro_47utils_47cache_45driver_46js = defineDriver((opts) => {
   const fs = fsDriver({ base: opts.base });
   const lru = lruCache({ max: 1000 });
 
@@ -64,12 +64,12 @@ const storage = createStorage({});
 
 storage.mount('/assets', assets$1);
 
-storage.mount('internal:nuxt:prerender', _47Users_47marquisabah_47Documents_47icCare_47node_modules_47nuxt_47dist_47core_47runtime_47nitro_47utils_47cache_45driver_46js({"driver":"/Users/marquisabah/Documents/icCare/node_modules/nuxt/dist/core/runtime/nitro/utils/cache-driver.js","base":"/Users/marquisabah/Documents/icCare/.nuxt/cache/nitro/prerender"}));
+storage.mount('internal:nuxt:prerender', _47Users_47marquisabah_47Documents_47fingerprint_45authentication_45app_47node_modules_47nuxt_47dist_47core_47runtime_47nitro_47utils_47cache_45driver_46js({"driver":"/Users/marquisabah/Documents/fingerprint-authentication-app/node_modules/nuxt/dist/core/runtime/nitro/utils/cache-driver.js","base":"/Users/marquisabah/Documents/fingerprint-authentication-app/.nuxt/cache/nitro/prerender"}));
 storage.mount('data', fsDriver({"driver":"fsLite","base":"./.data/kv"}));
-storage.mount('root', unstorage_47drivers_47fs({"driver":"fs","readOnly":true,"base":"/Users/marquisabah/Documents/icCare","watchOptions":{"ignored":[null]}}));
-storage.mount('src', unstorage_47drivers_47fs({"driver":"fs","readOnly":true,"base":"/Users/marquisabah/Documents/icCare/server","watchOptions":{"ignored":[null]}}));
-storage.mount('build', unstorage_47drivers_47fs({"driver":"fs","readOnly":false,"base":"/Users/marquisabah/Documents/icCare/.nuxt"}));
-storage.mount('cache', unstorage_47drivers_47fs({"driver":"fs","readOnly":false,"base":"/Users/marquisabah/Documents/icCare/.nuxt/cache"}));
+storage.mount('root', unstorage_47drivers_47fs({"driver":"fs","readOnly":true,"base":"/Users/marquisabah/Documents/fingerprint-authentication-app","watchOptions":{"ignored":[null]}}));
+storage.mount('src', unstorage_47drivers_47fs({"driver":"fs","readOnly":true,"base":"/Users/marquisabah/Documents/fingerprint-authentication-app/server","watchOptions":{"ignored":[null]}}));
+storage.mount('build', unstorage_47drivers_47fs({"driver":"fs","readOnly":false,"base":"/Users/marquisabah/Documents/fingerprint-authentication-app/.nuxt"}));
+storage.mount('cache', unstorage_47drivers_47fs({"driver":"fs","readOnly":false,"base":"/Users/marquisabah/Documents/fingerprint-authentication-app/.nuxt/cache"}));
 
 function useStorage(base = "") {
   return base ? prefixStorage(storage, base) : storage;
@@ -642,7 +642,7 @@ function _expandFromEnv(value) {
 const _inlineRuntimeConfig = {
   "app": {
     "baseURL": "/",
-    "buildId": "9ea29ad4-a3bb-4e7c-9bf1-5131bc14d0be",
+    "buildId": "33cae933-b76e-4c32-9bab-fdf4beb8372e",
     "buildAssetsDir": "/_nuxt/",
     "cdnURL": ""
   },
@@ -687,8 +687,13 @@ const _inlineRuntimeConfig = {
       {
         "_context": "system",
         "_priority": -15,
-        "name": "icCare",
+        "name": "fingerprint-authentication-app",
         "env": "production"
+      },
+      {
+        "_context": "package.json",
+        "_priority": -10,
+        "name": "nuxt-biometric-fingerprint-auth"
       }
     ],
     "version": "3.1.7",
@@ -1324,7 +1329,7 @@ function useSiteConfig(e, _options) {
   return e.context.siteConfig.get(options);
 }
 
-const _4MiF0onc1_qBRbL81fXgZPl2wb3jw3OQjhMWqwFXyJ0 = defineNitroPlugin(async (nitroApp) => {
+const _GvqX26m4zVJvvUeFE65CVG5GGgLXnhj9X6KIECCM0co = defineNitroPlugin(async (nitroApp) => {
   nitroApp.hooks.hook("render:html", async (ctx, { event }) => {
     getRouteRules(event);
     process.env.NUXT_COMPONENT_ISLANDS && event.path.startsWith("/__nuxt_island");
@@ -1354,7 +1359,7 @@ async function resolveRobotsTxtContext(e, nitro = useNitroApp()) {
   return generateRobotsTxtCtx;
 }
 
-const _PRWMzeN3GiHPuaRlYo2ddccjrv210TQJwGAAwFlpSZw = defineNitroPlugin(async (nitroApp) => {
+const _nmZUQtreg2bPc1BbNHchoEBFgf9XIbGGLWuVWNFTO6U = defineNitroPlugin(async (nitroApp) => {
   const { isNuxtContentV2, robotsDisabledValue } = useRuntimeConfig()["nuxt-robots"];
   nitroApp._robots = {};
   await resolveRobotsTxtContext(void 0, nitroApp);
@@ -1389,8 +1394,8 @@ const _PRWMzeN3GiHPuaRlYo2ddccjrv210TQJwGAAwFlpSZw = defineNitroPlugin(async (ni
 });
 
 const plugins = [
-  _4MiF0onc1_qBRbL81fXgZPl2wb3jw3OQjhMWqwFXyJ0,
-_PRWMzeN3GiHPuaRlYo2ddccjrv210TQJwGAAwFlpSZw
+  _GvqX26m4zVJvvUeFE65CVG5GGgLXnhj9X6KIECCM0co,
+_nmZUQtreg2bPc1BbNHchoEBFgf9XIbGGLWuVWNFTO6U
 ];
 
 const assets = {};
@@ -1418,7 +1423,7 @@ function getAsset (id) {
 
 const METHODS = /* @__PURE__ */ new Set(["HEAD", "GET"]);
 const EncodingMap = { gzip: ".gz", br: ".br" };
-const _56cy8v = eventHandler((event) => {
+const _VDJdyi = eventHandler((event) => {
   if (event.method && !METHODS.has(event.method)) {
     return;
   }
@@ -1511,7 +1516,7 @@ function useNitroOrigin(e) {
   return withTrailingSlash(`${protocol}://${host}${port}`);
 }
 
-const _MYxvbR = defineEventHandler(async (e) => {
+const _p__2hY = defineEventHandler(async (e) => {
   if (e.context._initedSiteConfig)
     return;
   const runtimeConfig = useRuntimeConfig(e);
@@ -1736,7 +1741,7 @@ function getSiteRobotConfig(e) {
   return { indexable, hints };
 }
 
-const _T7sHFd = defineEventHandler(async (e) => {
+const _dLFkjl = defineEventHandler(async (e) => {
   const nitro = useNitroApp();
   const { indexable} = getSiteRobotConfig(e);
   const { credits, isNuxtContentV2, cacheControl } = useRuntimeConfig(e)["nuxt-robots"];
@@ -1894,7 +1899,7 @@ function getPathRobotConfig(e, options) {
   };
 }
 
-const _qxG_3k = defineEventHandler(async (e) => {
+const _w4T5E0 = defineEventHandler(async (e) => {
   if (e.path === "/robots.txt" || e.path.startsWith("/__") || e.path.startsWith("/api") || e.path.startsWith("/_nuxt"))
     return;
   const nuxtRobotsConfig = useRuntimeConfig(e)["nuxt-robots"];
@@ -1908,14 +1913,14 @@ const _qxG_3k = defineEventHandler(async (e) => {
   }
 });
 
-const _lazy_Xp0Wqp = () => import('../_/renderer.mjs');
+const _lazy_daqDVp = () => import('../_/renderer.mjs');
 
 const handlers = [
-  { route: '', handler: _56cy8v, lazy: false, middleware: true, method: undefined },
-  { route: '', handler: _MYxvbR, lazy: false, middleware: true, method: undefined },
-  { route: '/robots.txt', handler: _T7sHFd, lazy: false, middleware: false, method: undefined },
-  { route: '', handler: _qxG_3k, lazy: false, middleware: true, method: undefined },
-  { route: '/**', handler: _lazy_Xp0Wqp, lazy: true, middleware: false, method: undefined }
+  { route: '', handler: _VDJdyi, lazy: false, middleware: true, method: undefined },
+  { route: '', handler: _p__2hY, lazy: false, middleware: true, method: undefined },
+  { route: '/robots.txt', handler: _dLFkjl, lazy: false, middleware: false, method: undefined },
+  { route: '', handler: _w4T5E0, lazy: false, middleware: true, method: undefined },
+  { route: '/**', handler: _lazy_daqDVp, lazy: true, middleware: false, method: undefined }
 ];
 
 function createNitroApp() {

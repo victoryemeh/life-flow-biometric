@@ -1,4 +1,5 @@
 {
+  "name": "nuxt-biometric-fingerprint-auth",
   "private": true,
   "homepage": "https://www.capera.netlify.app",
   "repository": {

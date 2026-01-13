@@ -1,0 +1,1 @@
+import{d as t,o as n,v as s,x as a,y as c,A as _,$ as r}from"./Beg2C5OZ.js";import{u}from"./Dhx_Vz7M.js";const m={class:"min-h-screen bg-background flex flex-col"},d={class:"flex-1"},h=t({__name:"default",setup(i){const{initAuth:e}=u();return n(()=>{e()}),(l,p)=>{const o=r;return a(),s("div",m,[c("main",d,[_(o)])])}}});export{h as default};
