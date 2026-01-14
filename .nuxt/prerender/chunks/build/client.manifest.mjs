@@ -1,22 +1,33 @@
 const client_manifest = {
-  "_CJLywDEk.js": {
+  "_CakO7xU1.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CJLywDEk.js",
-    "name": "useBiometric"
-  },
-  "_Dhx_Vz7M.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "Dhx_Vz7M.js",
+    "file": "CakO7xU1.js",
     "name": "useAuth",
     "imports": [
       "node_modules/nuxt/dist/app/entry.js"
     ]
+  },
+  "_Kfe5x0TM.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "Kfe5x0TM.js",
+    "name": "nuxt-link",
+    "imports": [
+      "node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_nTxkHqmn.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "nTxkHqmn.js",
+    "name": "useBiometric"
   },
   "assets/css/font/RoobertPRO-Bold.eot": {
     "resourceType": "font",
@@ -215,13 +226,13 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "C_bRbEK7.js",
+    "file": "BQ7QMnmj.js",
     "name": "default",
     "src": "layouts/default.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/nuxt/dist/app/entry.js",
-      "_Dhx_Vz7M.js"
+      "_CakO7xU1.js"
     ]
   },
   "middleware/auth.ts": {
@@ -229,12 +240,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D_l9pyHN.js",
+    "file": "C4RI9c90.js",
     "name": "auth",
     "src": "middleware/auth.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_Dhx_Vz7M.js",
+      "_CakO7xU1.js",
       "node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -483,11 +494,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BR_bhXFB.js",
+    "file": "CXNkpxg9.js",
     "name": "error-404",
     "src": "node_modules/nuxt/dist/app/components/error-404.vue",
     "isDynamicEntry": true,
     "imports": [
+      "_Kfe5x0TM.js",
       "node_modules/nuxt/dist/app/entry.js"
     ],
     "css": [
@@ -505,7 +517,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "EpmyXcso.js",
+    "file": "CZuRn2ri.js",
     "name": "error-500",
     "src": "node_modules/nuxt/dist/app/components/error-500.vue",
     "isDynamicEntry": true,
@@ -527,7 +539,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Beg2C5OZ.js",
+    "file": "MTP8y8wr.js",
     "name": "entry",
     "src": "node_modules/nuxt/dist/app/entry.js",
     "isEntry": true,
@@ -538,7 +550,7 @@ const client_manifest = {
       "node_modules/nuxt/dist/app/components/error-500.vue"
     ],
     "css": [
-      "entry.Dvf9_Qct.css"
+      "entry.Cyq9zrhw.css"
     ],
     "assets": [
       "RoobertPRO-Regular.Cc_9vLqo.eot",
@@ -578,8 +590,8 @@ const client_manifest = {
       "Poppins-normal-700-latin.Qrb0O0WB.woff2"
     ]
   },
-  "entry.Dvf9_Qct.css": {
-    "file": "entry.Dvf9_Qct.css",
+  "entry.Cyq9zrhw.css": {
+    "file": "entry.Cyq9zrhw.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -764,12 +776,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BdXocnc3.js",
+    "file": "DyI7RSOY.js",
     "name": "donor-dashboard",
     "src": "pages/donor-dashboard.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_Dhx_Vz7M.js",
+      "_CakO7xU1.js",
       "node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -778,38 +790,44 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Bruz4LaY.js",
+    "file": "DQi4GeDc.js",
     "name": "index",
     "src": "pages/index.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/nuxt/dist/app/entry.js",
-      "_Dhx_Vz7M.js",
-      "_CJLywDEk.js"
-    ],
-    "css": [
-      "index.CdKOYG2D.css"
+      "_CakO7xU1.js",
+      "_nTxkHqmn.js"
     ]
-  },
-  "index.CdKOYG2D.css": {
-    "file": "index.CdKOYG2D.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
   },
   "pages/indexOld.vue": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BoMwT37t.js",
+    "file": "D29PCR8h.js",
     "name": "indexOld",
     "src": "pages/indexOld.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/nuxt/dist/app/entry.js",
-      "_Dhx_Vz7M.js",
-      "_CJLywDEk.js"
+      "_CakO7xU1.js",
+      "_nTxkHqmn.js"
+    ]
+  },
+  "pages/sensor-test.vue": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "iRysLn7V.js",
+    "name": "sensor-test",
+    "src": "pages/sensor-test.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_Kfe5x0TM.js",
+      "_nTxkHqmn.js",
+      "node_modules/nuxt/dist/app/entry.js"
     ]
   },
   "pages/staff-dashboard.vue": {
@@ -817,14 +835,14 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "C4Rg4in3.js",
+    "file": "_7ZBG-yL.js",
     "name": "staff-dashboard",
     "src": "pages/staff-dashboard.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/nuxt/dist/app/entry.js",
-      "_Dhx_Vz7M.js",
-      "_CJLywDEk.js"
+      "_CakO7xU1.js",
+      "_nTxkHqmn.js"
     ]
   }
 };

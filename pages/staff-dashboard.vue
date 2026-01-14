@@ -89,16 +89,50 @@
         <div class="bg-white shadow rounded-lg mb-6">
           <div class="px-4 py-5 sm:p-6">
             <h3 class="text-lg font-medium text-gray-900 mb-4">Authenticate Donor with Fingerprint</h3>
+            
+            <!-- Sensor Check Status -->
+            <div v-if="checkingSensor" class="mb-4 bg-blue-50 border-l-4 border-blue-400 p-4">
+              <div class="flex items-center">
+                <svg class="animate-spin h-5 w-5 text-blue-400 mr-3" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <p class="text-sm text-blue-700">Checking for fingerprint sensor...</p>
+              </div>
+            </div>
+
+            <div v-else-if="!sensorAvailable" class="mb-4 bg-yellow-50 border-l-4 border-yellow-400 p-4">
+              <div class="flex">
+                <svg class="h-5 w-5 text-yellow-400 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                </svg>
+                <div class="ml-3">
+                  <p class="text-sm text-yellow-700">No fingerprint sensor detected on this device.</p>
+                </div>
+              </div>
+            </div>
+
+            <div v-else class="mb-4 bg-green-50 border-l-4 border-green-400 p-4">
+              <div class="flex">
+                <svg class="h-5 w-5 text-green-400 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <div class="ml-3">
+                  <p class="text-sm text-green-700">✓ Fingerprint sensor detected and ready</p>
+                </div>
+              </div>
+            </div>
+
             <div class="flex items-center gap-4">
               <button
                 @click="authenticateDonorFingerprint"
-                :disabled="loading"
-                class="inline-flex items-center gap-2 px-6 py-3 border-2 border-red-600 rounded-lg font-medium text-red-600 bg-white hover:bg-red-50 disabled:opacity-50"
+                :disabled="loading || !sensorAvailable"
+                class="inline-flex items-center gap-2 px-6 py-3 border-2 border-red-600 rounded-lg font-medium text-red-600 bg-white hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
                 </svg>
-                {{ loading ? 'Scanning...' : 'Scan Donor Fingerprint' }}
+                {{ loading ? 'Scanning & Retrieving Details...' : 'Scan Donor Fingerprint' }}
               </button>
 
               <div v-if="authMessage" :class="[
@@ -275,8 +309,6 @@
 </template>
 
 <script setup lang="ts">
-import { useAuth } from '@/composables/useAuth'
-import { useBiometric } from '@/composables/useBiometric'
 import type { BloodDonor, DonationEligibility } from '~/types'
 
 definePageMeta({
@@ -284,7 +316,7 @@ definePageMeta({
 })
 
 const { authState, logout, checkDonationEligibility, recordDonation } = useAuth()
-const { authenticateBiometric } = useBiometric()
+const { authenticateBiometric, checkPlatformAuthenticator, isSupported } = useBiometric()
 const router = useRouter()
 
 const loading = ref(false)
@@ -293,6 +325,8 @@ const currentDonor = ref<BloodDonor | null>(null)
 const donorEligibility = ref<DonationEligibility | null>(null)
 const authMessage = ref<{ type: 'success' | 'error'; text: string } | null>(null)
 const donationMessage = ref<{ type: 'success' | 'error'; text: string } | null>(null)
+const sensorAvailable = ref(false)
+const checkingSensor = ref(true)
 
 const allDonors = ref<BloodDonor[]>([])
 const eligibleDonors = ref(0)
@@ -304,7 +338,16 @@ const donationForm = reactive({
   notes: '',
 })
 
-onMounted(() => {
+onMounted(async () => {
+  checkingSensor.value = true
+  
+  // Check for fingerprint sensor
+  if (isSupported()) {
+    sensorAvailable.value = await checkPlatformAuthenticator()
+    console.log('Fingerprint sensor available:', sensorAvailable.value)
+  }
+  
+  checkingSensor.value = false
   loadDonors()
 })
 
@@ -330,13 +373,22 @@ const authenticateDonorFingerprint = async () => {
   donorEligibility.value = null
 
   try {
-    const donors = allDonors.value
-    
-    if (donors.length === 0) {
-      authMessage.value = { type: 'error', text: 'No donors registered' }
+    if (!sensorAvailable.value) {
+      authMessage.value = { type: 'error', text: 'No fingerprint sensor available' }
       loading.value = false
       return
     }
+
+    const donors = allDonors.value
+    
+    if (donors.length === 0) {
+      authMessage.value = { type: 'error', text: 'No donors registered in system' }
+      loading.value = false
+      return
+    }
+
+    console.log('Step 1: Requesting donor fingerprint scan...')
+    console.log('Step 2: Searching through', donors.length, 'registered donors...')
 
     let authenticated = false
     let authenticatedDonor = null
@@ -347,6 +399,14 @@ const authenticateDonorFingerprint = async () => {
       if (authResult.success) {
         authenticated = true
         authenticatedDonor = donor
+        console.log('Step 3: Match found!')
+        console.log('✓ Donor Details Retrieved:')
+        console.log('  - Name:', donor.firstName, donor.lastName)
+        console.log('  - Blood Type:', donor.bloodType)
+        console.log('  - Email:', donor.email)
+        console.log('  - Phone:', donor.phone)
+        console.log('  - Last Donation:', donor.lastDonationDate || 'Never')
+        console.log('  - Total Donations:', donor.donationHistory.length)
         break
       }
     }
@@ -357,13 +417,20 @@ const authenticateDonorFingerprint = async () => {
       
       authMessage.value = { 
         type: 'success', 
-        text: `Donor authenticated: ${authenticatedDonor.firstName} ${authenticatedDonor.lastName}` 
+        text: `✓ Donor authenticated: ${authenticatedDonor.firstName} ${authenticatedDonor.lastName} - Details retrieved successfully` 
+      }
+      
+      console.log('Step 4: Eligibility check:', donorEligibility.value.eligible ? 'ELIGIBLE' : 'NOT ELIGIBLE')
+      if (!donorEligibility.value.eligible) {
+        console.log('  Reason:', donorEligibility.value.reason)
       }
     } else {
-      authMessage.value = { type: 'error', text: 'Fingerprint not recognized' }
+      console.log('Step 3: No matching fingerprint found in database')
+      authMessage.value = { type: 'error', text: 'Fingerprint not recognized. Donor may not be registered.' }
     }
   } catch (err: any) {
     authMessage.value = { type: 'error', text: err.message || 'Authentication failed' }
+    console.error('Authentication error:', err)
   } finally {
     loading.value = false
   }

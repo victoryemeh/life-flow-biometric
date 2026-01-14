@@ -7,6 +7,19 @@ export const useBiometric = () => {
     return !!(navigator.credentials && window.PublicKeyCredential)
   }
 
+  // Check if platform authenticator (fingerprint/biometric) is available
+  const checkPlatformAuthenticator = async (): Promise<boolean> => {
+    if (!process.client || !isSupported()) return false
+    
+    try {
+      const available = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
+      return available
+    } catch (error) {
+      console.error('Error checking platform authenticator:', error)
+      return false
+    }
+  }
+
   // Convert ArrayBuffer to Base64
   const arrayBufferToBase64 = (buffer: ArrayBuffer): string => {
     const bytes = new Uint8Array(buffer)
@@ -166,6 +179,7 @@ export const useBiometric = () => {
 
   return {
     isSupported,
+    checkPlatformAuthenticator,
     registerBiometric,
     authenticateBiometric,
     checkExistingCredentials,
