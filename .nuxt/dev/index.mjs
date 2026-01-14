@@ -656,7 +656,7 @@ const _inlineRuntimeConfig = {
     }
   },
   "public": {
-    "apiBase": "https://blood-biometric-backend.onrender.com/api",
+    "apiBase": "https://blood-biometric-backend.onrender.com",
     "googleClientId": "",
     "paystackPublicKey": ""
   },
