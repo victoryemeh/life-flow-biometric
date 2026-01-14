@@ -126,7 +126,7 @@
         "./imports"
       ],
       "#app-manifest": [
-        "./manifest/meta/353283f4-412c-4a6f-a0c6-156c289781f6.json"
+        "./manifest/meta/dev"
       ],
       "#components": [
         "./components"

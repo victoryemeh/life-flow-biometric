@@ -322,8 +322,8 @@
 </template>
 
 <script setup lang="ts">
-  import { useBiometric } from '~/composables/useBiometric'
-import { useAuth } from '~/composables/useAuth'
+  import { useBiometric } from '@/composables/useBiometric'
+import { useAuth } from '@/composables/useAuth'
 import type { BloodDonor, DonationEligibility } from '~/types'
 
 definePageMeta({

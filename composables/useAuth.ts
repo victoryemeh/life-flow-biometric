@@ -1,7 +1,10 @@
-import type { AuthState } from '~/types'
-import type { BloodDonor, StoredDonor, AuthState, DonationRecord, DonationEligibility, StaffUser } from '~/types'
+// composables/useAuth.ts
+import type { AuthState, BloodDonor, DonationEligibility, StaffUser } from '~/types'
 
 export const useAuth = () => {
+  const config = useRuntimeConfig()
+  const API_URL = config.public.apiBase || 'http://localhost:3001/api'
+
   const authState = useState<AuthState>('auth', () => ({
     donor: null,
     isAuthenticated: false,
@@ -9,7 +12,6 @@ export const useAuth = () => {
     isStaff: false,
   }))
 
-  // Initialize auth state from localStorage
   const initAuth = () => {
     if (process.client) {
       const storedDonor = localStorage.getItem('currentDonor')
@@ -26,48 +28,6 @@ export const useAuth = () => {
     }
   }
 
-  // Get all donors from localStorage
-  const getDonors = (): StoredDonor[] => {
-    if (!process.client) return []
-    const donors = localStorage.getItem('donors')
-    return donors ? JSON.parse(donors) : []
-  }
-
-  // Save donors to localStorage
-  const saveDonors = (donors: StoredDonor[]) => {
-    if (process.client) {
-      localStorage.setItem('donors', JSON.stringify(donors))
-    }
-  }
-
-  // Get staff users
-  const getStaffUsers = (): StaffUser[] => {
-    if (!process.client) return []
-    const staff = localStorage.getItem('staffUsers')
-    if (staff) return JSON.parse(staff)
-    
-    // Default staff for demo
-    const defaultStaff: StaffUser[] = [
-      { id: 'staff_1', name: 'Nurse Jane', email: 'nurse@hospital.com', role: 'nurse', password: 'nurse123' },
-      { id: 'staff_2', name: 'Dr. Smith', email: 'doctor@hospital.com', role: 'doctor', password: 'doctor123' },
-    ]
-    localStorage.setItem('staffUsers', JSON.stringify(defaultStaff))
-    return defaultStaff
-  }
-
-  // Find donor by credential ID
-  const findDonorByCredentialId = (credentialId: string): StoredDonor | undefined => {
-    const donors = getDonors()
-    return donors.find(d => d.credentialId === credentialId)
-  }
-
-  // Find donor by email or phone
-  const findDonorByContact = (email: string, phone: string): StoredDonor | undefined => {
-    const donors = getDonors()
-    return donors.find(d => d.email === email || d.phone === phone)
-  }
-
-  // Check donation eligibility (3 months = 90 days)
   const checkDonationEligibility = (donor: BloodDonor): DonationEligibility => {
     if (!donor.lastDonationDate) {
       return { eligible: true }
@@ -95,8 +55,7 @@ export const useAuth = () => {
     }
   }
 
-  // Register new donor
-  const registerDonor = (
+  const registerDonor = async (
     firstName: string,
     lastName: string,
     email: string,
@@ -108,72 +67,60 @@ export const useAuth = () => {
     credentialId: string,
     publicKey: string,
     medicalNotes?: string
-  ): { success: boolean; message: string; donor?: BloodDonor } => {
-    const donors = getDonors()
-    
-    // Check if email or phone already exists
-    const existingDonor = findDonorByContact(email, phone)
-    if (existingDonor) {
-      return { success: false, message: 'Email or phone number already registered' }
+  ): Promise<{ success: boolean; message: string; donor?: BloodDonor }> => {
+    try {
+      const response: any = await $fetch(`${API_URL}/donors/register`, {
+        method: 'POST',
+        body: {
+          firstName,
+          lastName,
+          email,
+          phone,
+          dateOfBirth,
+          bloodType,
+          gender,
+          address,
+          credentialId,
+          publicKey,
+          medicalNotes,
+        }
+      })
+
+      if (response.success) {
+        return { success: true, message: 'Donor registered successfully', donor: response.donor }
+      } else {
+        return { success: false, message: response.message }
+      }
+    } catch (error: any) {
+      return { success: false, message: error.data?.message || 'Registration failed' }
     }
-
-    // Check if credential ID already exists
-    if (donors.some(d => d.credentialId === credentialId)) {
-      return { success: false, message: 'This fingerprint is already registered' }
-    }
-
-    const newDonor: StoredDonor = {
-      id: `donor_${Date.now()}`,
-      firstName,
-      lastName,
-      email,
-      phone,
-      dateOfBirth,
-      bloodType,
-      gender,
-      address,
-      credentialId,
-      publicKey,
-      registrationDate: new Date().toISOString(),
-      lastDonationDate: null,
-      donationHistory: [],
-      medicalNotes,
-    }
-
-    donors.push(newDonor)
-    saveDonors(donors)
-
-    return { success: true, message: 'Donor registered successfully', donor: newDonor }
   }
 
-  // Staff login
-  const staffLogin = (email: string, password: string): { success: boolean; message: string; staff?: StaffUser } => {
-    const staff = getStaffUsers()
-    const user = staff.find(s => s.email === email && s.password === password)
-    
-    if (!user) {
-      return { success: false, message: 'Invalid credentials' }
-    }
+  const staffLogin = async (email: string, password: string): Promise<{ success: boolean; message: string; staff?: StaffUser }> => {
+    try {
+      const response: any = await $fetch(`${API_URL}/staff/login`, {
+        method: 'POST',
+        body: { email, password }
+      })
 
-    authState.value.staffUser = user
-    authState.value.isStaff = true
-    
-    if (process.client) {
-      localStorage.setItem('currentStaff', JSON.stringify(user))
-    }
+      if (response.success) {
+        authState.value.staffUser = response.staff
+        authState.value.isStaff = true
+        
+        if (process.client) {
+          localStorage.setItem('currentStaff', JSON.stringify(response.staff))
+        }
 
-    return { success: true, message: 'Login successful', staff: user }
+        return { success: true, message: 'Login successful', staff: response.staff }
+      } else {
+        return { success: false, message: response.message }
+      }
+    } catch (error: any) {
+      return { success: false, message: error.data?.message || 'Login failed' }
+    }
   }
 
-  // Authenticate donor with biometric
-  const authenticateDonor = (credentialId: string): { success: boolean; message: string; donor?: BloodDonor; eligibility?: DonationEligibility } => {
-    const donor = findDonorByCredentialId(credentialId)
-    
-    if (!donor) {
-      return { success: false, message: 'Fingerprint not registered. Please register as a new donor.' }
-    }
-
-    // Check eligibility
+  const authenticateDonor = (donor: BloodDonor): { success: boolean; message: string; eligibility?: DonationEligibility } => {
     const eligibility = checkDonationEligibility(donor)
 
     authState.value.donor = donor
@@ -186,62 +133,46 @@ export const useAuth = () => {
     return { 
       success: true, 
       message: 'Donor authenticated successfully', 
-      donor, 
       eligibility 
     }
   }
 
-  // Record donation
-  const recordDonation = (
+  const recordDonation = async (
     donorId: string,
     quantity: string,
     location: string,
     staffId: string,
     notes?: string
-  ): { success: boolean; message: string } => {
-    const donors = getDonors()
-    const donorIndex = donors.findIndex(d => d.id === donorId)
-    
-    if (donorIndex === -1) {
-      return { success: false, message: 'Donor not found' }
-    }
+  ): Promise<{ success: boolean; message: string }> => {
+    try {
+      const response: any = await $fetch(`${API_URL}/donations/record`, {
+        method: 'POST',
+        body: {
+          donorId,
+          quantity,
+          location,
+          staffId,
+          notes,
+        }
+      })
 
-    const donor = donors[donorIndex]
-    
-    // Check eligibility
-    const eligibility = checkDonationEligibility(donor)
-    if (!eligibility.eligible) {
-      return { success: false, message: eligibility.reason || 'Donor not eligible' }
-    }
-
-    const donationRecord: DonationRecord = {
-      id: `donation_${Date.now()}`,
-      donationDate: new Date().toISOString(),
-      bloodType: donor.bloodType,
-      quantity,
-      location,
-      staffId,
-      notes,
-    }
-
-    donor.donationHistory.push(donationRecord)
-    donor.lastDonationDate = donationRecord.donationDate
-
-    donors[donorIndex] = donor
-    saveDonors(donors)
-
-    // Update current donor in state
-    if (authState.value.donor?.id === donorId) {
-      authState.value.donor = donor
-      if (process.client) {
-        localStorage.setItem('currentDonor', JSON.stringify(donor))
+      if (response.success) {
+        // Update local state if current donor
+        if (authState.value.donor?.id === donorId) {
+          authState.value.donor = response.donor
+          if (process.client) {
+            localStorage.setItem('currentDonor', JSON.stringify(response.donor))
+          }
+        }
+        return { success: true, message: 'Donation recorded successfully' }
+      } else {
+        return { success: false, message: response.message }
       }
+    } catch (error: any) {
+      return { success: false, message: error.data?.message || 'Failed to record donation' }
     }
-
-    return { success: true, message: 'Donation recorded successfully' }
   }
 
-  // Logout
   const logout = () => {
     authState.value.donor = null
     authState.value.isAuthenticated = false
@@ -257,8 +188,6 @@ export const useAuth = () => {
   return {
     authState,
     initAuth,
-    findDonorByCredentialId,
-    findDonorByContact,
     checkDonationEligibility,
     registerDonor,
     staffLogin,
