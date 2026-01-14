@@ -124,15 +124,28 @@
             </div>
 
             <div class="flex items-center gap-4">
+              <!-- Scanning Animation -->
+              <div v-if="scanningFingerprint" class="flex-1">
+                <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded flex items-center gap-4">
+                  <div class="animate-spin h-6 w-6 border-3 border-blue-400 border-t-transparent rounded-full flex-shrink-0"></div>
+                  <div class="flex-1">
+                    <p class="text-sm font-medium text-blue-800">Scanning fingerprint...</p>
+                    <p class="text-xs text-blue-700 mt-1">👆 Ask donor to place finger on sensor</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scan Button -->
               <button
+                v-else
                 @click="authenticateDonorFingerprint"
                 :disabled="loading || !sensorAvailable"
-                class="inline-flex items-center gap-2 px-6 py-3 border-2 border-red-600 rounded-lg font-medium text-red-600 bg-white hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                class="inline-flex items-center gap-2 px-6 py-3 border-2 border-red-600 rounded-lg font-medium text-red-600 bg-white hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:shadow-md"
               >
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
                 </svg>
-                {{ loading ? 'Scanning & Retrieving Details...' : 'Scan Donor Fingerprint' }}
+                Scan Donor Fingerprint
               </button>
 
               <div v-if="authMessage" :class="[
@@ -309,6 +322,8 @@
 </template>
 
 <script setup lang="ts">
+  import { useBiometric } from '~/composables/useBiometric'
+import { useAuth } from '~/composables/useAuth'
 import type { BloodDonor, DonationEligibility } from '~/types'
 
 definePageMeta({
@@ -327,6 +342,7 @@ const authMessage = ref<{ type: 'success' | 'error'; text: string } | null>(null
 const donationMessage = ref<{ type: 'success' | 'error'; text: string } | null>(null)
 const sensorAvailable = ref(false)
 const checkingSensor = ref(true)
+const scanningFingerprint = ref(false)
 
 const allDonors = ref<BloodDonor[]>([])
 const eligibleDonors = ref(0)
@@ -368,6 +384,7 @@ const loadDonors = () => {
 
 const authenticateDonorFingerprint = async () => {
   loading.value = true
+  scanningFingerprint.value = true
   authMessage.value = null
   currentDonor.value = null
   donorEligibility.value = null
@@ -376,6 +393,7 @@ const authenticateDonorFingerprint = async () => {
     if (!sensorAvailable.value) {
       authMessage.value = { type: 'error', text: 'No fingerprint sensor available' }
       loading.value = false
+      scanningFingerprint.value = false
       return
     }
 
@@ -384,32 +402,52 @@ const authenticateDonorFingerprint = async () => {
     if (donors.length === 0) {
       authMessage.value = { type: 'error', text: 'No donors registered in system' }
       loading.value = false
+      scanningFingerprint.value = false
       return
     }
 
-    console.log('Step 1: Requesting donor fingerprint scan...')
-    console.log('Step 2: Searching through', donors.length, 'registered donors...')
+    console.log('🔍 Staff Dashboard: Initiating donor fingerprint scan...')
+    console.log(`📊 Database contains ${donors.length} registered donor(s)`)
+    console.log('👆 ASK DONOR TO PLACE FINGER ON THE SENSOR NOW!')
 
     let authenticated = false
     let authenticatedDonor = null
 
-    for (const donor of donors) {
-      const authResult = await authenticateBiometric(donor.credentialId)
+    for (let i = 0; i < donors.length; i++) {
+      const donor = donors[i]
+      console.log(`🔄 Checking donor ${i + 1}/${donors.length}...`)
       
-      if (authResult.success) {
-        authenticated = true
-        authenticatedDonor = donor
-        console.log('Step 3: Match found!')
-        console.log('✓ Donor Details Retrieved:')
-        console.log('  - Name:', donor.firstName, donor.lastName)
-        console.log('  - Blood Type:', donor.bloodType)
-        console.log('  - Email:', donor.email)
-        console.log('  - Phone:', donor.phone)
-        console.log('  - Last Donation:', donor.lastDonationDate || 'Never')
-        console.log('  - Total Donations:', donor.donationHistory.length)
-        break
+      try {
+        const authResult = await authenticateBiometric(donor.credentialId)
+        
+        if (authResult.success) {
+          authenticated = true
+          authenticatedDonor = donor
+          console.log('✅ DONOR IDENTIFIED!')
+          console.log('=' .repeat(60))
+          console.log('📋 DONOR DETAILS RETRIEVED:')
+          console.log('=' .repeat(60))
+          console.log(`👤 Name: ${donor.firstName} ${donor.lastName}`)
+          console.log(`🩸 Blood Type: ${donor.bloodType}`)
+          console.log(`📧 Email: ${donor.email}`)
+          console.log(`📱 Phone: ${donor.phone}`)
+          console.log(`📅 Date of Birth: ${donor.dateOfBirth}`)
+          console.log(`🏥 Registration Date: ${new Date(donor.registrationDate).toLocaleDateString()}`)
+          console.log(`💉 Last Donation: ${donor.lastDonationDate ? new Date(donor.lastDonationDate).toLocaleDateString() : 'Never'}`)
+          console.log(`📊 Total Donations: ${donor.donationHistory.length}`)
+          console.log(`🏠 Address: ${donor.address}`)
+          if (donor.medicalNotes) {
+            console.log(`⚕️ Medical Notes: ${donor.medicalNotes}`)
+          }
+          console.log('=' .repeat(60))
+          break
+        }
+      } catch (err) {
+        console.log(`❌ Not a match for donor ${i + 1}`)
       }
     }
+
+    scanningFingerprint.value = false
 
     if (authenticated && authenticatedDonor) {
       currentDonor.value = authenticatedDonor
@@ -417,22 +455,45 @@ const authenticateDonorFingerprint = async () => {
       
       authMessage.value = { 
         type: 'success', 
-        text: `✓ Donor authenticated: ${authenticatedDonor.firstName} ${authenticatedDonor.lastName} - Details retrieved successfully` 
+        text: `✓ Donor authenticated: ${authenticatedDonor.firstName} ${authenticatedDonor.lastName} - All details retrieved successfully` 
       }
       
-      console.log('Step 4: Eligibility check:', donorEligibility.value.eligible ? 'ELIGIBLE' : 'NOT ELIGIBLE')
-      if (!donorEligibility.value.eligible) {
-        console.log('  Reason:', donorEligibility.value.reason)
+      console.log('✅ Checking donation eligibility...')
+      if (donorEligibility.value.eligible) {
+        console.log('✅ STATUS: ELIGIBLE TO DONATE')
+        if (donorEligibility.value.daysSinceLastDonation) {
+          console.log(`📅 Days since last donation: ${donorEligibility.value.daysSinceLastDonation}`)
+        }
+      } else {
+        console.log('⚠️ STATUS: NOT ELIGIBLE TO DONATE')
+        console.log(`❌ Reason: ${donorEligibility.value.reason}`)
+        if (donorEligibility.value.nextEligibleDate) {
+          console.log(`📅 Next eligible date: ${new Date(donorEligibility.value.nextEligibleDate).toLocaleDateString()}`)
+        }
       }
+      console.log('=' .repeat(60))
     } else {
-      console.log('Step 3: No matching fingerprint found in database')
-      authMessage.value = { type: 'error', text: 'Fingerprint not recognized. Donor may not be registered.' }
+      console.log('❌ No matching fingerprint found in database')
+      authMessage.value = { 
+        type: 'error', 
+        text: '❌ Fingerprint not recognized. This donor is not registered in the system.' 
+      }
     }
   } catch (err: any) {
-    authMessage.value = { type: 'error', text: err.message || 'Authentication failed' }
-    console.error('Authentication error:', err)
+    scanningFingerprint.value = false
+    authMessage.value = { type: 'error', text: err.message || 'Authentication failed. Please try again.' }
+    console.error('❌ Authentication error:', err)
+    
+    // Handle specific error cases
+    if (err.name === 'NotAllowedError') {
+      authMessage.value = { 
+        type: 'error', 
+        text: 'Fingerprint scan was cancelled or timed out. Please ask donor to try again.' 
+      }
+    }
   } finally {
     loading.value = false
+    scanningFingerprint.value = false
   }
 }
 
